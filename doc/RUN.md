@@ -4,6 +4,14 @@ This guide explains how to download, compile, and run the **Log Viewer for Googl
 
 ---
 
+## 📂 Project Sample Logs & Dialogue History
+
+Before running the application locally, you should know that:
+* **Built-in Sample Logs (`/public/sample_logs.json`)**: This file serves as the default dashboard dataset. It contains the real, live JSON-RPC session traces captured during the planning, prototyping, and engineering of **this very Log Viewer project** inside Google AI Studio!
+* **Dialogue Prompts Export (`/PROMPTS.md`)**: We have pre-compiled a formatted report called **[PROMPTS.md](../PROMPTS.md)** using the tool's built-in CLI. It contains only the conversational **User Prompts** and **Model Answers** (omitting technical tool trace payloads) from this project's own development history.
+
+---
+
 ## 1. Quick Local Installation
 
 To run this application locally on your machine, you need [Node.js](https://nodejs.org/) installed.
@@ -125,13 +133,13 @@ When executing the copied command, certain fields are crucial and differ from th
 
 The request body (`--data-raw` or payload) sent to the Google endpoint has a structured JSON-RPC format similar to this:
 
-`["PROJECT_ID", "how many lines", null, null, "lastlog", "PROJECT_ID*"]`
+`["PROJECT_ID", "how many lines", null, null, "logs to skip", "PROJECT_ID*"]`
 
 Here is what these asterisked parameters represent:
 
 * **`PROJECT_ID`** (e.g., `"ef7204dd-4f4c-4f4d-acc0-50c652e56547*"`): The unique identifier of your active Google Cloud/AI Studio project.
 * **`how many lines`** (e.g., `10000` - number): The maximum number of trace log entries to retrieve in this payload chunk.
-* **`lastlog`** (e.g., `"5600"` - text): The reference pointer or offset ID indicating the scroll timeline point to query backward/forward from.
+* **`logs to skip`** (e.g., `"0"` - text): The reference pointer or offset ID indicating the scroll timeline point to query backward/forward from.
 * **`PROJECT_ID*`** (e.g., `"ef7204dd-4f4c-4f4d-acc0-50c652e56547*"`): A query filter string reinforcing scope security constraints.
 
 ---
@@ -152,7 +160,7 @@ curl 'https://alkalimakersuite-pa.clients6.google.com/$rpc/google.internal.alkal
   -H 'origin: https://aistudio.google.com' \
   -H 'referer: https://aistudio.google.com/' \
   -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36' \ \
-  --data-raw '["PROJECT_ID",10000,null,null,"5600","PROJECT_ID"]' \
+  --data-raw '["PROJECT_ID",10000,null,null,"0","PROJECT_ID"]' \
   > JSON.log
 ```
 
@@ -181,7 +189,7 @@ Invoke-WebRequest -UseBasicParsing -Uri "https://alkalimakersuite-pa.clients6.go
   "x-user-agent"="grpc-web-javascript/0.1"
 } `
 -ContentType "application/json+protobuf" `
--Body "[`"PROJECT_ID`",10000,null,null,`"5600`",`"PROJECT_ID`"]" `
+-Body "[`"PROJECT_ID`",10000,null,null,`"0`",`"PROJECT_ID`"]" `
 -OutFile JSON.log
 ```
 

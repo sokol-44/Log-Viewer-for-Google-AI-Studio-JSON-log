@@ -39,6 +39,7 @@ export default function App() {
   const [showStats, setShowStats] = useState<boolean>(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [importStatus, setImportStatus] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const [isDefaultLoaded, setIsDefaultLoaded] = useState<boolean>(false);
 
   // Reference for file input picker to avoid native window conflicts
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -64,6 +65,7 @@ export default function App() {
     try {
       const { logs: parsedLogs } = await TraceParser.fetchAndProcessUrl('/sample_logs.json');
       setLogs(parsedLogs);
+      setIsDefaultLoaded(true);
       if (parsedLogs.length > 0) {
         setSelectedLogId(parsedLogs[0].id);
       }
@@ -125,6 +127,7 @@ export default function App() {
           
           // Refresh / Update trace data (Request 4a)
           setLogs(validLogs);
+          setIsDefaultLoaded(false);
           setImportStatus({
             type: 'success',
             message: `Successfully imported ${validLogs.length} logs! All display tables refreshed.`,
@@ -398,6 +401,24 @@ export default function App() {
       {/* Main Container Content */}
       <main className="max-w-7xl mx-auto px-4 py-6 space-y-6">
         
+        {/* Info notice for default loaded project development logs */}
+        {isDefaultLoaded && !loading && (
+          <div className="p-3.5 rounded-none bg-[#1F2833]/50 border border-[#45A29E]/30 text-xs text-[#C5C6C7] leading-relaxed flex flex-col md:flex-row items-start md:items-center justify-between gap-3 shadow-md">
+            <div className="flex items-start gap-2.5">
+              <Info size={15} className="text-[#66FCF1] shrink-0 mt-0.5 md:mt-0" />
+              <span>
+                <strong>Loaded Default Dataset:</strong> You are currently viewing actual Google AI Studio trace logs captured during the planning, prototyping, and engineering of <strong>this very Log Viewer project</strong> (<code className="bg-[#0B0C10] px-1 py-0.5 rounded text-[#66FCF1] font-mono">sample_logs.json</code>).
+              </span>
+            </div>
+            <div className="flex items-center gap-2.5 text-[10px] shrink-0 font-mono font-bold uppercase tracking-wider">
+              <span className="text-[#45A29E]">Dialogue-only:</span>
+              <span className="bg-[#45A29E]/10 text-[#66FCF1] border border-[#45A29E]/30 px-1.5 py-0.5 rounded-none font-sans">
+                PROMPTS.md
+              </span>
+            </div>
+          </div>
+        )}
+
         {/* Error notification banner if local load failed */}
         {errorMessage && (
           <div className="p-4 rounded-none bg-rose-950/20 border border-rose-900/40 text-rose-400 text-xs font-mono leading-relaxed flex items-start gap-2.5">

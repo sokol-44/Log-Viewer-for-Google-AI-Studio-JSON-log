@@ -23,7 +23,9 @@ This application acts as a clean, local-first debugger that takes raw JSON files
 We have compiled comprehensive guides and safety warnings regarding local usage and data extraction:
 
 * 📖 **[Local Setup & Data Retrieval Guide](doc/RUN.md)**: Steps to install and run the Log Viewer locally, plus a tutorial on retrieving active session data directly from the Google AI Studio console using cURL.
+* 📝 **[Google AI Studio Prompt History](doc/PROMPTS.md)**: A compiled dialogue-only markdown file containing only the conversation roles "user" prompts and "model" answers from the development of this project.
 * ⚠️ **[Safety Warnings & Disclosures](doc/WARNINGS.md)**: Important safety information regarding credential leaks, dynamic API changes, and platform legal responsibilities.
+* 📂 **[Built-in Development Logs](public/sample_logs.json)**: The default loaded sample trace file, containing real session logs from the engineering and testing of this project itself!
 * 📄 **[MIT License](LICENSE)**: Legal permissions and warranties regarding this software.
 
 ---
