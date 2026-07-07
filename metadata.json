@@ -1,0 +1,8 @@
+{
+  "name": "Log Viewer for Google AI Studio JSON log",
+  "description": "An interactive dashboard to parse, search, filter, and inspect exported Google AI Studio and Gemini API session traces with token analytics, syntax highlighting, and Markdown exports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
